@@ -78,8 +78,8 @@
     {
       "description": "Skip internal BSR generated proto stubs",
       "matchPackageNames": [
-        "/^buf\\.build\\/gen\\/go\\/wolowork\\//",
-        "@buf/wolowork_api.bufbuild_es"
+        "/^buf\\.build\\/gen\\//",
+        "/^@buf\\/.*\\.bufbuild_/"
       ],
       "enabled": false
     }
