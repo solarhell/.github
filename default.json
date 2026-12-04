@@ -51,6 +51,15 @@
       ]
     },
     {
+      "description": "Keep vite-plus and @voidzero-dev/vite-plus-* in one PR even across major version jumps (e.g. 1.x -> 8.x)",
+      "extends": [
+        "monorepo:vite-plus"
+      ],
+      "groupName": "Vite+ packages",
+      "separateMajorMinor": false,
+      "separateMultipleMajor": false
+    },
+    {
       "description": "Skip internal BSR generated proto stubs",
       "matchPackageNames": [
         "/^buf\\.build\\/gen\\/go\\/wolowork\\//",
