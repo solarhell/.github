@@ -14,6 +14,22 @@
   ],
   "prConcurrentLimit": 10,
   "prHourlyLimit": 0,
+  "ignorePaths": [
+    "**/node_modules/**",
+    "**/bower_components/**",
+    "**/vendor/**",
+    "**/examples/**",
+    "**/__tests__/**",
+    "**/test/**",
+    "**/tests/**",
+    "**/__fixtures__/**",
+    "**/.mise/locks/**",
+    "**/.config/mise/locks/**",
+    "**/third-party/**",
+    "**/references/**",
+    "**/originals/**",
+    "**/workbench/**"
+  ],
   "postUpdateOptions": [
     "gomodTidy",
     "gomodUpdateImportPaths",
