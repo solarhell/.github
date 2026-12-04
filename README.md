@@ -27,12 +27,15 @@ For Vite+ repositories (`vite-plus` + `@voidzero-dev/vite-plus-core` catalog ali
 }
 ```
 
+New repositories under `solarhell`, `wolotech`, `loomagent`, and `wcproto` automatically receive an onboarding PR extending `github>solarhell/.github` via each account/org's `renovate-config` (`org-inherited-config.json`).
+
 ## Policy
 
 - **Schedule**: Daily `07:00–08:59` (`Asia/Shanghai`, `* 7-8 * * *`).
 - **Grouping**: All `minor`, `patch`, `pin`, and `digest` updates are grouped into a single daily PR (`all non-major dependencies`).
 - **Major updates**: Kept in separate PRs and labeled `major`.
 - **Vite+ lockstep**: `monorepo:vite-plus` stays grouped into `Vite+ packages` even across major jumps (`separateMajorMinor: false`, `separateMultipleMajor: false`).
+- **Ignored paths**: Preserves `:ignoreModulesAndTests` defaults plus `**/third-party/**`, `**/references/**`, `**/originals/**`, `**/workbench/**`.
 - **Vulnerability alerts**: Run at any time (`schedule: ["at any time"]`) and labeled `security`.
 - **Post-update options**: `gomodTidy`, `gomodUpdateImportPaths`, `pnpmDedupe`, `npmDedupe` (multi-module Go repos add `gomodTidyAll`).
 - **Ignored packages**: Internal BSR generated proto stubs (`/^buf\.build\/gen\/go\/wolowork\//`, `@buf/wolowork_api.bufbuild_es`).
