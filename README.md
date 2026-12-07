@@ -32,6 +32,7 @@ New repositories under `solarhell`, `wolotech`, `loomagent`, and `wcproto` autom
 ## Policy
 
 - **Schedule**: At any time (`at any time`, `Asia/Shanghai`) — open/update PRs as soon as Renovate scans an update.
+- **Limits**: No PR limits (`prConcurrentLimit: 0`, `prHourlyLimit: 0`). Renovate's built-in default would cap open PRs at 10, so the 0 is explicit.
 - **Grouping**: All `minor`, `patch`, `pin`, and `digest` updates are grouped into a single PR (`all non-major dependencies`).
 - **Major updates**: Kept in separate PRs and labeled `major`.
 - **Vite+ lockstep**: `monorepo:vite-plus` stays grouped into `Vite+ packages` even across major jumps (`separateMajorMinor: false`, `separateMultipleMajor: false`).
