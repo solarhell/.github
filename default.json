@@ -7,7 +7,7 @@
   ],
   "timezone": "Asia/Shanghai",
   "schedule": [
-    "* 7-8 * * *"
+    "at any time"
   ],
   "labels": [
     "dependencies"
@@ -47,7 +47,7 @@
   },
   "packageRules": [
     {
-      "description": "Group all non-major updates into one daily PR",
+      "description": "Group all non-major updates into one PR",
       "matchUpdateTypes": [
         "minor",
         "patch",

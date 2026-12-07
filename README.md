@@ -31,8 +31,8 @@ New repositories under `solarhell`, `wolotech`, `loomagent`, and `wcproto` autom
 
 ## Policy
 
-- **Schedule**: Daily `07:00–08:59` (`Asia/Shanghai`, `* 7-8 * * *`).
-- **Grouping**: All `minor`, `patch`, `pin`, and `digest` updates are grouped into a single daily PR (`all non-major dependencies`).
+- **Schedule**: At any time (`at any time`, `Asia/Shanghai`) — open/update PRs as soon as Renovate scans an update.
+- **Grouping**: All `minor`, `patch`, `pin`, and `digest` updates are grouped into a single PR (`all non-major dependencies`).
 - **Major updates**: Kept in separate PRs and labeled `major`.
 - **Vite+ lockstep**: `monorepo:vite-plus` stays grouped into `Vite+ packages` even across major jumps (`separateMajorMinor: false`, `separateMultipleMajor: false`).
 - **Ignored paths**: Preserves `:ignoreModulesAndTests` defaults plus `**/third-party/**`, `**/references/**`, `**/originals/**`, `**/workbench/**`.
