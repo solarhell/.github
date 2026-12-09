@@ -67,21 +67,35 @@
       ]
     },
     {
-      "description": "Keep vite-plus and @voidzero-dev/vite-plus-* in one PR even across major version jumps (e.g. 1.x -> 8.x)",
-      "extends": [
-        "monorepo:vite-plus"
+      "description": "Keep vite-plus and @voidzero-dev/vite-plus-* in lockstep across all update types including major jumps",
+      "matchPackageNames": [
+        "vite-plus",
+        "/^@voidzero-dev\\/vite-plus-/"
       ],
-      "groupName": "Vite+ packages",
+      "groupName": "vite+ packages",
+      "groupSlug": "vite-plus",
       "separateMajorMinor": false,
       "separateMultipleMajor": false
     },
     {
-      "description": "Skip internal BSR generated proto stubs",
+      "description": "Group BSR generated SDK updates into a dedicated PR",
       "matchPackageNames": [
         "/^buf\\.build\\/gen\\//",
-        "/^@buf\\/.*\\.bufbuild_/"
+        "/^@buf\\//"
       ],
-      "enabled": false
+      "groupName": "BSR SDK",
+      "groupSlug": "bsr-sdk",
+      "separateMajorMinor": false,
+      "separateMultipleMajor": false
+    },
+    {
+      "description": "Keep Go toolchain updates in a dedicated PR separate from library dependencies",
+      "matchDatasources": [
+        "golang-version"
+      ],
+      "groupName": "Go toolchain",
+      "groupSlug": "go-version",
+      "separateMajorMinor": false
     }
   ]
 }
