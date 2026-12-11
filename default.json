@@ -36,6 +36,20 @@
     "pnpmDedupe",
     "npmDedupe"
   ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Track Docker images in .wolo-ci/*.toml workflows",
+      "managerFilePatterns": [
+        "/^\\.wolo-ci\\/[^/]+\\.toml$/"
+      ],
+      "matchStrings": [
+        "(?:^|\\n)[ \\t]*(?:clone_)?image[ \\t]*=[ \\t]*\"(?<depName>[^\"\\s@]+?)(?::(?<currentValue>[^\"@/\\s]+))?(?:@(?<currentDigest>sha256:[a-f0-9]{64}))?\""
+      ],
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "docker"
+    }
+  ],
   "vulnerabilityAlerts": {
     "enabled": true,
     "addLabels": [
@@ -96,6 +110,13 @@
       "groupName": "Go toolchain",
       "groupSlug": "go-version",
       "separateMajorMinor": false
+    },
+    {
+      "description": "Pin Docker image digests across .wolo-ci and Dockerfiles",
+      "matchDatasources": [
+        "docker"
+      ],
+      "pinDigests": true
     }
   ]
 }
