@@ -81,7 +81,7 @@
       ]
     },
     {
-      "description": "Keep vite-plus and @voidzero-dev/vite-plus-* in lockstep across all update types including major jumps",
+      "description": "Keep vite-plus and @voidzero-dev/vite-plus-* in lockstep across all update types including major jumps, and automerge once checks pass",
       "matchPackageNames": [
         "vite-plus",
         "/^@voidzero-dev\\/vite-plus-/"
@@ -89,7 +89,8 @@
       "groupName": "vite+ packages",
       "groupSlug": "vite-plus",
       "separateMajorMinor": false,
-      "separateMultipleMajor": false
+      "separateMultipleMajor": false,
+      "automerge": true
     },
     {
       "description": "Group BSR generated SDK updates into a dedicated PR",

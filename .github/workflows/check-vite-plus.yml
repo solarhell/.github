@@ -1,0 +1,31 @@
+name: Check Vite+ Compliance
+
+on:
+  workflow_call:
+    inputs:
+      working-directory:
+        description: "Directory containing the Vite+ package.json and pnpm-workspace.yaml"
+        required: false
+        type: string
+        default: "."
+
+permissions:
+  contents: read
+
+jobs:
+  vite-plus-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Checkout shared Vite+ checker
+        uses: actions/checkout@v4
+        with:
+          repository: solarhell/.github
+          ref: master
+          path: .vite-plus-checker
+
+      - name: Verify Vite+ config and lockstep pairing
+        run: node .vite-plus-checker/scripts/check-vite-plus.mjs --dir "${{ inputs.working-directory }}"
