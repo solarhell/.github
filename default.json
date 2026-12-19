@@ -113,6 +113,16 @@
       "separateMajorMinor": false
     },
     {
+      "description": "Bump npm overrides in package.json instead of in-range lockfile-only install to avoid npm EOVERRIDE",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchDepTypes": [
+        "overrides"
+      ],
+      "rangeStrategy": "bump"
+    },
+    {
       "description": "Pin Docker image digests across .wolo-ci and Dockerfiles",
       "matchDatasources": [
         "docker"
