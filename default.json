@@ -93,13 +93,15 @@
       "automerge": true
     },
     {
-      "description": "Group BSR generated SDK updates into a dedicated PR",
+      "description": "Group internal OSS npm packages (@wolowork/*, @weizhong/*, @wolodata/*) into a dedicated PR with zero release-age delay",
       "matchPackageNames": [
-        "/^buf\\.build\\/gen\\//",
-        "/^@buf\\//"
+        "/^@wolowork\\//",
+        "/^@weizhong\\//",
+        "/^@wolodata\\//"
       ],
-      "groupName": "BSR SDK",
-      "groupSlug": "bsr-sdk",
+      "groupName": "internal packages",
+      "groupSlug": "internal-packages",
+      "minimumReleaseAge": "0 days",
       "separateMajorMinor": false,
       "separateMultipleMajor": false
     },
