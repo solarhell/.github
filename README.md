@@ -24,7 +24,7 @@ New repositories under GitHub organizations (`wolotech`, `loomagent`, and `wcpro
 - **Grouping**: All `minor`, `patch`, `pin`, and `digest` updates are grouped into a single PR (`all non-major dependencies`).
 - **Major updates**: Kept in separate PRs and labeled `major`.
 - **Vite+ lockstep**: `vite-plus` and `/^@voidzero-dev\/vite-plus-/` are grouped into `vite+ packages` (`vite-plus`) with `separateMajorMinor: false`, `separateMultipleMajor: false`, and `automerge: true` so core and CLI updates stay in lockstep and merge automatically once checks pass.
-- **BSR SDK**: `/^buf\.build\/gen\//` and `/^@buf\//` are grouped into a dedicated `BSR SDK` (`bsr-sdk`) PR (following BSR `master` updates without mixing into regular library bumps).
+- **Internal OSS npm packages**: `/^@wolowork\//`, `/^@weizhong\//`, and `/^@wolodata\//` (published to the self-hosted OSS Static npm Registry `wolotech-pkg/npm/`) are grouped into a dedicated `internal packages` (`internal-packages`) PR with `minimumReleaseAge: "0 days"` so new Proto SDK and UI package releases open PRs immediately without mixing into regular third-party library bumps.
 - **Go toolchain**: `golang-version` updates are separated into a dedicated `Go toolchain` (`go-version`) PR.
 - **Ignored paths**: `ignorePaths` stays at preset level (preserving `:ignoreModulesAndTests` defaults plus `.mise/locks`, `third-party`, `references`, `originals`, `workbench`). Child repositories needing extra exclusions without replacing `ignorePaths` can use `packageRules` (`matchFileNames` + `enabled: false`).
 - **Vulnerability alerts**: Run at any time (`schedule: ["at any time"]`) and labeled `security`.
